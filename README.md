@@ -120,12 +120,15 @@ carlos = {
   <img src="https://img.shields.io/badge/Network_Defense-Cisco_NetAcad-8B5CF6?style=for-the-badge&logo=cisco&logoColor=white" alt="Network Defense — Cisco NetAcad" />
 
   &nbsp;
+  <img src="https://img.shields.io/badge/Python_Essentials_2-Cisco_NetAcad-9333EA?style=for-the-badge&logo=cisco&logoColor=white" alt="Python Essentials 2 - Cisco NetAcad" />
+  &nbsp;
   <img src="https://img.shields.io/badge/Python_Essentials_1-Cisco_NetAcad-A855F7?style=for-the-badge&logo=cisco&logoColor=white" alt="Python Essentials 1 - Cisco NetAcad" />
   &nbsp;
   <img src="https://img.shields.io/badge/Introduction_to_Modern_AI-Cisco_NetAcad-C084FC?style=for-the-badge&logo=cisco&logoColor=white" alt="Introduction to Modern AI - Cisco NetAcad" /></p>
 
 <table align="center">
   <tr><th>Certification</th><th>Issuer</th><th>Issued</th></tr>
+  <tr><td>Python Essentials 2 (Fundamentos de Python 2)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
   <tr><td>Python Essentials 1 (Fundamentos do Python 1)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
   <tr><td>Introduction to Modern AI (Introducao a IA moderna - AcademyDay2026)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
   <tr><td>Introduction to Cybersecurity (Introducao a Ciberseguranca)</td><td>Cisco Networking Academy</td><td>Jun 2026</td></tr>
