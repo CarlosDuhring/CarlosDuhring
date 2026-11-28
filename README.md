@@ -129,6 +129,7 @@ carlos = {
 <table align="center">
   <tr><th>Certification</th><th>Issuer</th><th>Issued</th></tr>
   <tr><td>Python Essentials 2 (Fundamentos de Python 2)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
+  <tr><td>JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação (17ª ed., 40h)</td><td>Join.Valle</td><td>Out 2026</td></tr>
   <tr><td>Python Essentials 1 (Fundamentos do Python 1)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
   <tr><td>Introduction to Modern AI (Introducao a IA moderna - AcademyDay2026)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
   <tr><td>Introduction to Cybersecurity (Introducao a Ciberseguranca)</td><td>Cisco Networking Academy</td><td>Jun 2026</td></tr>
