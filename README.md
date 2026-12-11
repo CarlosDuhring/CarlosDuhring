@@ -20,10 +20,10 @@
 
 <img align="right" width="330" alt="Carlos Duhring in ASCII art" src="assets/ascii-avatar.png" />
 
-I'm **16 years old**, based in **Joinville, Brazil**. I build web applications end to end with **Python, PHP, JavaScript and TypeScript**, with **Linux** as my main system, and I also work with **cybersecurity** — certified by **Cisco NetAcad** and **IFRS**.
+I'm **16 years old**, based in **Joinville, Brazil**. I build web applications end to end with **Python, PHP, JavaScript and TypeScript**, with **Linux** as my main system, and I also work with **cybersecurity** — **17 Cisco NetAcad courses** completed, with **16 digital badges** on Credly — and IFRS courses.
 
 - Full stack web developer — Python, PHP, JavaScript and TypeScript
-- Cisco NetAcad certifications in cybersecurity and networking
+- **17 Cisco NetAcad courses** completed — cybersecurity, networking, Python, Linux and JavaScript — **16 Credly badges**
 - IFRS courses in programming logic, HTML5 and basic English
 - Outside of code: hardware, games and music
 
@@ -126,15 +126,50 @@ carlos = {
   &nbsp;
   <img src="https://img.shields.io/badge/Introduction_to_Modern_AI-Cisco_NetAcad-C084FC?style=for-the-badge&logo=cisco&logoColor=white" alt="Introduction to Modern AI - Cisco NetAcad" /></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Networking_Basics-Cisco_NetAcad-6D28D9?style=for-the-badge&logo=cisco&logoColor=white" alt="Networking Basics - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Network_Addressing-Cisco_NetAcad-7C3AED?style=for-the-badge&logo=cisco&logoColor=white" alt="Network Addressing and Basic Troubleshooting - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Operating_Systems_Basics-Cisco_NetAcad-8B5CF6?style=for-the-badge&logo=cisco&logoColor=white" alt="Operating Systems Basics - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Ethical_Hacker-Cisco_NetAcad-9333EA?style=for-the-badge&logo=cisco&logoColor=white" alt="Ethical Hacker - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Computer_Hardware_Basics-Cisco_NetAcad-A855F7?style=for-the-badge&logo=cisco&logoColor=white" alt="Computer Hardware Basics - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Cyber_Threat_Management-Cisco_NetAcad-C084FC?style=for-the-badge&logo=cisco&logoColor=white" alt="Cyber Threat Management - Cisco NetAcad" /></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript_Essentials_1-Cisco_NetAcad-6D28D9?style=for-the-badge&logo=cisco&logoColor=white" alt="JavaScript Essentials 1 - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Network_Support_and_Security-Cisco_NetAcad-7C3AED?style=for-the-badge&logo=cisco&logoColor=white" alt="Network Support and Security - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Networking_Devices-Cisco_NetAcad-8B5CF6?style=for-the-badge&logo=cisco&logoColor=white" alt="Networking Devices and Initial Configuration - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Linux_Essentials-Cisco_NetAcad-9333EA?style=for-the-badge&logo=cisco&logoColor=white" alt="Linux Essentials - Cisco NetAcad" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/WorldSkills_Cybersecurity-Cisco_NetAcad-A855F7?style=for-the-badge&logo=cisco&logoColor=white" alt="WorldSkills - Introdução à Cibersegurança - Cisco NetAcad" /></p>
+
 <table align="center">
-  <tr><th>Certification</th><th>Issuer</th><th>Issued</th></tr>
-  <tr><td>Python Essentials 2 (Fundamentos de Python 2)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
-  <tr><td>JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação (17ª ed., 40h)</td><td>Join.Valle</td><td>Out 2026</td></tr>
-  <tr><td>Python Essentials 1 (Fundamentos do Python 1)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
-  <tr><td>Introduction to Modern AI (Introducao a IA moderna - AcademyDay2026)</td><td>Cisco Networking Academy</td><td>Nov 2026</td></tr>
-  <tr><td>Introduction to Cybersecurity (Introducao a Ciberseguranca)</td><td>Cisco Networking Academy</td><td>Jun 2026</td></tr>
-  <tr><td>Endpoint Security (Seguranca de Endpoint)</td><td>Cisco Networking Academy</td><td>Nov 2025</td></tr>
-  <tr><td>Network Defense (Defesa de Rede)</td><td>Cisco Networking Academy</td><td>Nov 2025</td></tr>
+  <tr><th>Certification</th><th>Issuer</th><th>Issued</th><th>Credential</th></tr>
+  <tr><td>Introduction to Cybersecurity</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/6ad9b67c-3de5-48a5-8633-ac20dd6d39d8/accept">Ver selo</a></td></tr>
+  <tr><td>JavaScript Essentials 1</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/a5eb7c29-ef61-4503-82fe-0817321adc12/accept">Ver selo</a></td></tr>
+  <tr><td>Network Support and Security</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/6c681e08-6cf0-410f-b35c-76766b63b392/accept">Ver selo</a></td></tr>
+  <tr><td>Networking Devices and Initial Configuration</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/8438795d-faec-4e9c-99b2-28eb535b58a6/accept">Ver selo</a></td></tr>
+  <tr><td>Linux Essentials</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/c6aa798c-3fff-4c62-9248-e8cc90bccd03/accept">Ver selo</a></td></tr>
+  <tr><td>Network Defense</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/e929796f-a36c-4114-9468-eb2e5ec5cc77/accept">Ver selo</a></td></tr>
+  <tr><td>Cyber Threat Management</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/f436fad3-341b-40d1-8b8b-eebb714e0bda/accept">Ver selo</a></td></tr>
+  <tr><td>Endpoint Security</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/4633386f-b1c0-49ea-8c7f-146042534ca9/accept">Ver selo</a></td></tr>
+  <tr><td>Computer Hardware Basics</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/4ea0a692-cdfb-4483-95e4-2a75f3fe34d0/accept">Ver selo</a></td></tr>
+  <tr><td>Ethical Hacker</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/77533135-be60-4c77-8dd3-8ccb47d6f038/accept">Ver selo</a></td></tr>
+  <tr><td>Operating Systems Basics</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/ffa54e6f-00b2-443d-94d0-c32859f07b46/accept">Ver selo</a></td></tr>
+  <tr><td>Network Addressing and Basic Troubleshooting</td><td>Cisco Networking Academy</td><td>Dec 2026</td><td><a href="https://www.credly.com/badges/6f16c79b-851a-4e6c-b14e-d8ee7dad7788/accept">Ver selo</a></td></tr>
+  <tr><td>Networking Basics</td><td>Cisco Networking Academy</td><td>Nov 2026</td><td><a href="https://www.credly.com/badges/ed3f36fa-42a9-440b-a919-f0fdcf27f72b/accept">Ver selo</a></td></tr>
+  <tr><td>Python Essentials 2</td><td>Cisco Networking Academy</td><td>Nov 2026</td><td><a href="https://www.credly.com/badges/7cae4fc6-600a-4f25-9c23-b9a80ff69614/accept">Ver selo</a></td></tr>
+  <tr><td>Python Essentials 1 (Fundamentos do Python 1)</td><td>Cisco Networking Academy</td><td>Nov 2026</td><td><a href="https://www.credly.com/badges/bb135fc7-61dc-4803-bcc5-124bb4eb037e/accept">Ver selo</a></td></tr>
+  <tr><td>Introduction to Modern AI (Introdução à IA moderna – #AcademyDay2026)</td><td>Cisco Networking Academy</td><td>Nov 2026</td><td><a href="https://www.credly.com/badges/09628fcb-6aab-4dbd-b62e-f0758b2b8d5c/accept">Ver selo</a></td></tr>
+  <tr><td>JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação (17ª ed., 40h)</td><td>Join.Valle</td><td>Oct 2026</td><td>—</td></tr>
+  <tr><td>WorldSkills - Introdução à Cibersegurança</td><td>Cisco Networking Academy</td><td>Jun 2026</td><td>—</td></tr>
 </table>
 
 <p align="center">
