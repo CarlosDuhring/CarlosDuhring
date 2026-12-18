@@ -20,11 +20,11 @@
 
 <img align="right" width="330" alt="Carlos Duhring in ASCII art" src="assets/ascii-avatar.png" />
 
-I'm **16 years old**, based in **Joinville, Brazil**. I build web applications end to end with **Python, PHP, JavaScript and TypeScript**, with **Linux** as my main system, and I also work with **cybersecurity** — **17 Cisco NetAcad courses** completed, with **16 digital badges** on Credly — and IFRS courses.
+I'm **16 years old**, based in **Joinville, Brazil**. I build web applications end to end with **Python, PHP, JavaScript and TypeScript**, with **Linux** as my main system, and I also work with **cybersecurity** — **17 Cisco NetAcad courses** completed, with **16 digital badges** on Credly — and **7 IFRS courses**.
 
 - Full stack web developer — Python, PHP, JavaScript and TypeScript
 - **17 Cisco NetAcad courses** completed — cybersecurity, networking, Python, Linux and JavaScript — **16 Credly badges**
-- IFRS courses in programming logic, HTML5 and basic English
+- **7 IFRS courses** completed — programming logic, databases, HTML5, Java, digital marketing and English (levels 1 and 14)
 - Outside of code: hardware, games and music
 
 ```python
@@ -170,14 +170,29 @@ carlos = {
   <tr><td>Introduction to Modern AI (Introdução à IA moderna – #AcademyDay2026)</td><td>Cisco Networking Academy</td><td>Nov 2026</td><td><a href="https://www.credly.com/badges/09628fcb-6aab-4dbd-b62e-f0758b2b8d5c/accept">Ver selo</a></td></tr>
   <tr><td>JEDI — Jornada de Empreendedorismo, Desenvolvimento e Inovação (17ª ed., 40h)</td><td>Join.Valle</td><td>Oct 2026</td><td>—</td></tr>
   <tr><td>WorldSkills - Introdução à Cibersegurança</td><td>Cisco Networking Academy</td><td>Jun 2026</td><td>—</td></tr>
+  <tr><td>Lógica de Programação: deixando os seus programas espertos (20h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>Banco de Dados 1: fundamentos (20h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>Marketing Digital e Redes Sociais (20h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>Inglês 1 (30h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>Inglês 14 (30h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>HTML5: Fundamentos para Construção de Páginas Web Modernas (40h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
+  <tr><td>Programação Básica com Java I (40h)</td><td>IFRS</td><td>Dec 2026</td><td>—</td></tr>
 </table>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Programming_Logic-IFRS-A855F7?style=for-the-badge&logo=academia&logoColor=white" alt="Programming Logic — IFRS" />
+  <img src="https://img.shields.io/badge/Programming_Logic-IFRS-A855F7?style=for-the-badge&logo=academia&logoColor=white" alt="Lógica de Programação — IFRS" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Databases_1-IFRS-7C3AED?style=for-the-badge&logo=databricks&logoColor=white" alt="Banco de Dados 1 — IFRS" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Digital_Marketing-IFRS-8B5CF6?style=for-the-badge&logo=googleads&logoColor=white" alt="Marketing Digital e Redes Sociais — IFRS" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/English_1-IFRS-9333EA?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Inglês 1 — IFRS" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/English_14-IFRS-6D28D9?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Inglês 14 — IFRS" />
   &nbsp;
   <img src="https://img.shields.io/badge/HTML5-IFRS-C084FC?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 — IFRS" />
   &nbsp;
-  <img src="https://img.shields.io/badge/Basic_English-IFRS-6D28D9?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Basic English — IFRS" />
+  <img src="https://img.shields.io/badge/Java_I-IFRS-A855F7?style=for-the-badge&logo=openjdk&logoColor=white" alt="Programação Básica com Java I — IFRS" />
 </p>
 
 ---
