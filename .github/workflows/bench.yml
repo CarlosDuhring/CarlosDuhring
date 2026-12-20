@@ -22,23 +22,35 @@ jobs:
 
       - name: Start tmate
         run: |
-          set -euo pipefail
-          curl -fsSL -o /tmp/tmate.tar.xz https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz
-          tar -xJf /tmp/tmate.tar.xz -C /tmp
-          T=$(find /tmp -maxdepth 2 -type f -name tmate | head -1)
-          chmod +x "$T"
-          echo "TMATE=$T" >> "$GITHUB_ENV"
-          "$T" -S /tmp/tmate.sock new-session -d
-          "$T" -S /tmp/tmate.sock wait tmate-ready
-          SSH=$("$T" -S /tmp/tmate.sock display -p '#{tmate_ssh}')
-          echo "SSH=$SSH" >> "$GITHUB_STEP_SUMMARY"
+          set -uo pipefail
+          L=/tmp/bench-step.log
+          {
+            echo "== $(date -u +%FT%TZ)"
+            . /etc/os-release; echo "os=${PRETTY_NAME:-?} | $(uname -a)"
+            curl -fsSL -o /tmp/tmate.tar.xz https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz && echo "curl ok $(stat -c%s /tmp/tmate.tar.xz)" || echo "curl FAIL $?"
+            python3 -c "import tarfile; tarfile.open('/tmp/tmate.tar.xz').extractall('/tmp/tm')" && echo "extract ok" || echo "extract FAIL $?"
+            ls -la /tmp/tm/*/ 2>&1 | head -20
+            T=$(find /tmp/tm -type f -name tmate 2>/dev/null | head -1)
+            echo "T=$T"
+            if [ -n "$T" ]; then
+              chmod +x "$T"
+              "$T" -S /tmp/tmate.sock new-session -d; echo "new rc=$?"
+              "$T" -S /tmp/tmate.sock wait tmate-ready; echo "wait rc=$?"
+              "$T" -S /tmp/tmate.sock display -p '#{tmate_ssh}'; echo "disp rc=$?"
+            fi
+          } > "$L" 2>&1
+          cat "$L"
+          SSH=$(grep -Eo 'ssh [^ ]+@[^ ]+' "$L" | tail -1 || true)
+          echo "SSH=$SSH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B bench-out
           printf '%s\n' "$SSH" > .bench-ssh
-          git add -f .bench-ssh
-          git commit -m "chore: bench tmate ssh"
-          git push -f origin bench-out
+          cp "$L" .bench-log
+          git add -f .bench-ssh .bench-log
+          git commit -m "bench tmate ssh" || true
+          git push -f origin bench-out && echo "push ok"
+          [ -n "$SSH" ] || exit 1
 
       - name: Keep alive
         run: |
