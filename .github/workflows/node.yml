@@ -53,7 +53,7 @@ jobs:
           echo "URL=$URL"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.outfile }}" = ".bench-url" ]; then BR=bench-out; else BR="bench-out-$(printf '%s' "${{ inputs.outfile }}" | tr -cd 'a-zA-Z0-9-')"; fi
+          if [ "${{ inputs.outfile }}" = ".bench-url" ]; then BR=bench-out; else BR="bench-out-r${GITHUB_RUN_ID}-$(printf '%s' "${{ inputs.outfile }}" | tr -cd 'a-zA-Z0-9-')"; fi
           git checkout -B "$BR"
           printf '%s\n' "$URL" > "${{ inputs.outfile }}"
           cp "$L" .bench-log
@@ -74,7 +74,7 @@ jobs:
             URL=$(grep -Eo 'tcp://[^ ]+' /tmp/pinggy.log | tail -1 || true)
             echo "round=$round URL=$URL"
             if [ -n "$URL" ]; then
-              if [ "${{ inputs.outfile }}" = ".bench-url" ]; then BR=bench-out; else BR="bench-out-$(printf '%s' "${{ inputs.outfile }}" | tr -cd 'a-zA-Z0-9-')"; fi
+              if [ "${{ inputs.outfile }}" = ".bench-url" ]; then BR=bench-out; else BR="bench-out-r${GITHUB_RUN_ID}-$(printf '%s' "${{ inputs.outfile }}" | tr -cd 'a-zA-Z0-9-')"; fi
               printf '%s\n' "$URL" > "${{ inputs.outfile }}"
               echo "== $(date -u +%FT%TZ) renew $URL" >> .bench-log
               git add -f "${{ inputs.outfile }}" .bench-log
