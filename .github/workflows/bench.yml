@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: bench
-  cancel-in-progress: true
+  group: bench-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   node_1:
