@@ -1,0 +1,68 @@
+name: node
+
+on:
+  workflow_call:
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: bench
+          fetch-depth: 0
+
+      - name: Start node (sshd + pinggy tcp)
+        run: |
+          set -uo pipefail
+          L=/tmp/bench-step.log
+          KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP43aaS0kC9s86Nbe0M7EVwjm5zJKrpZJwjGNS+snex6 duhring@E30'
+          {
+            echo "== $(date -u +%FT%TZ) run=$GITHUB_RUN_ID job=$GITHUB_JOB $(uname -a)"
+            if ! command -v sshd >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq openssh-server; fi
+            sudo mkdir -p /root/.ssh /run/sshd
+            echo "$KEY" | sudo tee /root/.ssh/authorized_keys >/dev/null
+            sudo chmod 700 /root/.ssh /run/sshd
+            sudo chmod 600 /root/.ssh/authorized_keys
+            sudo ssh-keygen -A
+            sudo /usr/sbin/sshd -p 2222 -o PermitRootLogin=yes -o PasswordAuthentication=no -o PubkeyAuthentication=yes
+            sleep 1
+            sudo ss -ltn | grep 2222 || echo "sshd nao subiu"
+            nohup ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R0:localhost:2222 tcp@a.pinggy.io > /tmp/pinggy.log 2>&1 &
+            sleep 12
+            cat /tmp/pinggy.log
+          } > "$L" 2>&1
+          cat "$L"
+          URL=$(grep -Eo 'tcp://[^ ]+' "$L" | tail -1 || true)
+          echo "URL=$URL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bench-out
+          printf '%s\n' "$URL" > .bench-url
+          cp "$L" .bench-log
+          git add -f .bench-url .bench-log
+          git commit -m "bench node url" || true
+          git push -f origin bench-out && echo pushed
+          [ -n "$URL" ] || exit 1
+
+      - name: Keep node alive (renova tunel a cada 55 min)
+        run: |
+          set -uo pipefail
+          for round in $(seq 1 6); do
+            sleep 3300
+            pkill -f 'tcp@a.pinggy.io' >/dev/null 2>&1 || true
+            sleep 1
+            nohup ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R0:localhost:2222 tcp@a.pinggy.io > /tmp/pinggy.log 2>&1 &
+            sleep 12
+            URL=$(grep -Eo 'tcp://[^ ]+' /tmp/pinggy.log | tail -1 || true)
+            echo "round=$round URL=$URL"
+            if [ -n "$URL" ]; then
+              printf '%s\n' "$URL" > .bench-url
+              echo "== $(date -u +%FT%TZ) renew $URL" >> .bench-log
+              git add -f .bench-url .bench-log
+              git commit -m "bench renew tunnel" || true
+              git push -f origin bench-out || true
+            fi
+          done
