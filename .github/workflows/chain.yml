@@ -1,0 +1,50 @@
+name: chain
+
+on:
+  workflow_call:
+    inputs:
+      outfile:
+        type: string
+        required: false
+        default: ".bench-url"
+
+jobs:
+  n1:
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}
+
+  n2:
+    needs: n1
+    if: always()
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}
+
+  n3:
+    needs: n2
+    if: always()
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}
+
+  n4:
+    needs: n3
+    if: always()
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}
+
+  n5:
+    needs: n4
+    if: always()
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}
+
+  n6:
+    needs: n5
+    if: always()
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ${{ inputs.outfile }}

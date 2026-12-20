@@ -14,50 +14,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  node_1:
-    uses: ./.github/workflows/node.yml
+  chain_a:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url"
 
-  node_2:
-    needs: node_1
-    if: always()
-    uses: ./.github/workflows/node.yml
-
-  node_3:
-    needs: node_2
-    if: always()
-    uses: ./.github/workflows/node.yml
-
-  node_4:
-    needs: node_3
-    if: always()
-    uses: ./.github/workflows/node.yml
-
-  node_5:
-    needs: node_4
-    if: always()
-    uses: ./.github/workflows/node.yml
-
-  node_6:
-    needs: node_5
-    if: always()
-    uses: ./.github/workflows/node.yml
-
-  farm_1:
-    uses: ./.github/workflows/node.yml
+  chain_b:
+    uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm1"
 
-  farm_2:
-    uses: ./.github/workflows/node.yml
+  chain_c:
+    uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm2"
 
-  farm_3:
-    uses: ./.github/workflows/node.yml
+  chain_d:
+    uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm3"
 
-  farm_4:
-    uses: ./.github/workflows/node.yml
+  chain_e:
+    uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm4"
