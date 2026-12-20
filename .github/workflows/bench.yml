@@ -42,3 +42,22 @@ jobs:
     if: always()
     uses: ./.github/workflows/node.yml
 
+  farm_1:
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ".bench-url-farm1"
+
+  farm_2:
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ".bench-url-farm2"
+
+  farm_3:
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ".bench-url-farm3"
+
+  farm_4:
+    uses: ./.github/workflows/node.yml
+    with:
+      outfile: ".bench-url-farm4"

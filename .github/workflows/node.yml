@@ -2,6 +2,11 @@ name: node
 
 on:
   workflow_call:
+    inputs:
+      outfile:
+        type: string
+        required: false
+        default: "${{ inputs.outfile }}"
 
 jobs:
   node:
@@ -40,9 +45,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B bench-out
-          printf '%s\n' "$URL" > .bench-url
+          printf '%s\n' "$URL" > ${{ inputs.outfile }}
           cp "$L" .bench-log
-          git add -f .bench-url .bench-log
+          git add -f ${{ inputs.outfile }} .bench-log
           git commit -m "bench node url" || true
           git push -f origin bench-out && echo pushed
           [ -n "$URL" ] || exit 1
@@ -59,9 +64,9 @@ jobs:
             URL=$(grep -Eo 'tcp://[^ ]+' /tmp/pinggy.log | tail -1 || true)
             echo "round=$round URL=$URL"
             if [ -n "$URL" ]; then
-              printf '%s\n' "$URL" > .bench-url
+              printf '%s\n' "$URL" > ${{ inputs.outfile }}
               echo "== $(date -u +%FT%TZ) renew $URL" >> .bench-log
-              git add -f .bench-url .bench-log
+              git add -f ${{ inputs.outfile }} .bench-log
               git commit -m "bench renew tunnel" || true
               git push -f origin bench-out || true
             fi
