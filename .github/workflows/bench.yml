@@ -38,3 +38,78 @@ jobs:
     uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm4"
+
+  chain_f:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm5"
+
+  chain_g:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm6"
+
+  chain_h:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm7"
+
+  chain_i:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm8"
+
+  chain_j:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm9"
+
+  chain_k:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm10"
+
+  chain_l:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm11"
+
+  chain_m:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm12"
+
+  chain_n:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm13"
+
+  chain_o:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm14"
+
+  chain_p:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm15"
+
+  chain_q:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm16"
+
+  chain_r:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm17"
+
+  chain_s:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm18"
+
+  chain_t:
+    uses: ./.github/workflows/chain.yml
+    with:
+      outfile: ".bench-url-farm19"
