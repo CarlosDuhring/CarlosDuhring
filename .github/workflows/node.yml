@@ -6,7 +6,7 @@ on:
       outfile:
         type: string
         required: false
-        default: "${{ inputs.outfile }}"
+        default: ".bench-url"
 
 jobs:
   node:
