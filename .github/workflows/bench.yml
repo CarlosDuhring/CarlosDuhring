@@ -9,8 +9,12 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bench
+  cancel-in-progress: true
+
 jobs:
-  tmate:
+  node:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -20,38 +24,55 @@ jobs:
           ref: bench
           fetch-depth: 0
 
-      - name: Start tmate
+      - name: Start node (sshd + pinggy tcp)
         run: |
           set -uo pipefail
           L=/tmp/bench-step.log
+          KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP43aaS0kC9s86Nbe0M7EVwjm5zJKrpZJwjGNS+snex6 duhring@E30'
           {
-            echo "== $(date -u +%FT%TZ)"
-            . /etc/os-release; echo "os=${PRETTY_NAME:-?} | $(uname -a)"
-            curl -fsSL -o /tmp/tmate.tar.xz https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz && echo "curl ok $(stat -c%s /tmp/tmate.tar.xz)" || echo "curl FAIL $?"
-            python3 -c "import tarfile; tarfile.open('/tmp/tmate.tar.xz').extractall('/tmp/tm')" && echo "extract ok" || echo "extract FAIL $?"
-            ls -la /tmp/tm/*/ 2>&1 | head -20
-            T=$(find /tmp/tm -type f -name tmate 2>/dev/null | head -1)
-            echo "T=$T"
-            if [ -n "$T" ]; then
-              chmod +x "$T"
-              "$T" -S /tmp/tmate.sock new-session -d; echo "new rc=$?"
-              "$T" -S /tmp/tmate.sock wait tmate-ready; echo "wait rc=$?"
-              "$T" -S /tmp/tmate.sock display -p '#{tmate_ssh}'; echo "disp rc=$?"
-            fi
+            echo "== $(date -u +%FT%TZ) $(uname -a)"
+            if ! command -v sshd >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq openssh-server; fi
+            sudo mkdir -p /root/.ssh /run/sshd
+            echo "$KEY" | sudo tee /root/.ssh/authorized_keys >/dev/null
+            sudo chmod 700 /root/.ssh /run/sshd
+            sudo chmod 600 /root/.ssh/authorized_keys
+            sudo ssh-keygen -A
+            sudo /usr/sbin/sshd -p 2222 -o PermitRootLogin=yes -o PasswordAuthentication=no -o PubkeyAuthentication=yes
+            sleep 1
+            sudo ss -ltn | grep 2222 || echo "sshd nao subiu"
+            nohup ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R0:localhost:2222 tcp@a.pinggy.io > /tmp/pinggy.log 2>&1 &
+            sleep 12
+            cat /tmp/pinggy.log
           } > "$L" 2>&1
           cat "$L"
-          SSH=$(grep -Eo 'ssh [^ ]+@[^ ]+' "$L" | tail -1 || true)
-          echo "SSH=$SSH"
+          URL=$(grep -Eo 'tcp://[^ ]+' "$L" | tail -1 || true)
+          echo "URL=$URL"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B bench-out
-          printf '%s\n' "$SSH" > .bench-ssh
+          printf '%s\n' "$URL" > .bench-url
           cp "$L" .bench-log
-          git add -f .bench-ssh .bench-log
-          git commit -m "bench tmate ssh" || true
-          git push -f origin bench-out && echo "push ok"
-          [ -n "$SSH" ] || exit 1
+          git add -f .bench-url .bench-log
+          git commit -m "bench node url" || true
+          git push -f origin bench-out && echo pushed
+          [ -n "$URL" ] || exit 1
 
-      - name: Keep alive
+      - name: Keep node alive (renova tunel a cada 55 min)
         run: |
-          while pgrep -x tmate >/dev/null; do sleep 20; done
+          set -uo pipefail
+          for round in $(seq 1 6); do
+            sleep 3300
+            pkill -f 'tcp@a.pinggy.io' >/dev/null 2>&1 || true
+            sleep 1
+            nohup ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R0:localhost:2222 tcp@a.pinggy.io > /tmp/pinggy.log 2>&1 &
+            sleep 12
+            URL=$(grep -Eo 'tcp://[^ ]+' /tmp/pinggy.log | tail -1 || true)
+            echo "round=$round URL=$URL"
+            if [ -n "$URL" ]; then
+              printf '%s\n' "$URL" > .bench-url
+              echo "== $(date -u +%FT%TZ) renew $URL" >> .bench-log
+              git add -f .bench-url .bench-log
+              git commit -m "bench renew tunnel" || true
+              git push -f origin bench-out || true
+            fi
+          done
