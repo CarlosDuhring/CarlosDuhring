@@ -19,6 +19,15 @@ jobs:
           ref: bench
           fetch-depth: 0
 
+      - name: Restore state
+        run: |
+          set -uo pipefail
+          if [ -f state/bench-state.tgz ]; then
+            sudo tar xzf state/bench-state.tgz -C / && echo "state restored: $(du -h state/bench-state.tgz | cut -f1)"
+          else
+            echo "no state snapshot"
+          fi
+
       - name: Start node (sshd + pinggy tcp)
         run: |
           set -uo pipefail
