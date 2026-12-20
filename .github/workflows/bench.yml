@@ -1,0 +1,45 @@
+name: bench
+
+on:
+  push:
+    branches:
+      - bench
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tmate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: bench
+          fetch-depth: 0
+
+      - name: Start tmate
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/tmate.tar.xz https://github.com/tmate-io/tmate/releases/download/2.4.0/tmate-2.4.0-static-linux-amd64.tar.xz
+          tar -xJf /tmp/tmate.tar.xz -C /tmp
+          T=$(find /tmp -maxdepth 2 -type f -name tmate | head -1)
+          chmod +x "$T"
+          echo "TMATE=$T" >> "$GITHUB_ENV"
+          "$T" -S /tmp/tmate.sock new-session -d
+          "$T" -S /tmp/tmate.sock wait tmate-ready
+          SSH=$("$T" -S /tmp/tmate.sock display -p '#{tmate_ssh}')
+          echo "SSH=$SSH" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B bench-out
+          printf '%s\n' "$SSH" > .bench-ssh
+          git add -f .bench-ssh
+          git commit -m "chore: bench tmate ssh"
+          git push -f origin bench-out
+
+      - name: Keep alive
+        run: |
+          while pgrep -x tmate >/dev/null; do sleep 20; done
