@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: bench-${{ github.run_id }}
@@ -113,3 +114,18 @@ jobs:
     uses: ./.github/workflows/chain.yml
     with:
       outfile: ".bench-url-farm19"
+
+  renew:
+    needs: chain_a
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dispara a proxima geracao (auto-perpetuacao)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "run atual: $GITHUB_RUN_ID"
+          gh workflow run bench.yml --ref bench --repo "$REPO" && echo "proxima geracao disparada"
