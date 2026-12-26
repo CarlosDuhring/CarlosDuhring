@@ -1,0 +1,9 @@
+== 2026-12-26T12:45:16Z run=51848525904 job=node Linux ip-10-0-139-98 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+LISTEN 0      128          0.0.0.0:2222      0.0.0.0:*   
+LISTEN 0      128             [::]:2222         [::]:*   
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
+Allocated port 1 for remote forward to localhost:2222
+You are not authenticated.
+Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
+tcp://belfh-3-42-157-24.run.pinggy-free.link:44535
