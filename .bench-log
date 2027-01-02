@@ -1,0 +1,12 @@
+== 2027-01-02T17:15:51Z run=53185461069 job=node Linux runnervmtxfie 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+LISTEN 0      128          0.0.0.0:2222      0.0.0.0:*   
+LISTEN 0      128             [::]:2222         [::]:*   
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Allocated port 9 for remote forward to localhost:2222
+You are not authenticated.
+Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
+tcp://ivtpd-134-138-34-140.run.pinggy-free.link:43359
